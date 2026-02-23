@@ -42,13 +42,14 @@ except ImportError as e:
     print("HAS_ROS = False (or other dependency problems)")
     ROS_IMPORT_ERROR = e
 
+HAS_ROS = True
 # ==============================================================================
 # CONFIGURATION PARAMETERS
 # ==============================================================================
 CONFIG = {
     # IP address of the machine running the GUI (where to send UDP video).
     # CHANGE THIS to the actual IP of your laptop when running on the rover.
-    "CLIENT_IP": "192.168.53.124",
+    "CLIENT_IP": "192.168.0.9",
 
     # FFmpeg executable
     "FFMPEG_BIN": "ffmpeg",
@@ -63,7 +64,7 @@ CONFIG = {
     # NOTE: This should match ROVER_CAMERAS in gui/config.py
     "CAMERAS": {
         "Left_USB": {
-            "enabled": True,
+            "enabled": False,
             "device": "/dev/video2",  # Swapped for Debug
             "port": 5000,
             "resolution": "640x480",

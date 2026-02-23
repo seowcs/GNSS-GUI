@@ -38,18 +38,19 @@ class RoverStreamClient:
     def _exec_command(self, cmd: str, timeout: float = 15.0) -> str:
         import os, shlex, subprocess, textwrap
 
-        conda_bin = "/Users/egg/miniforge3/envs/ros-humble/bin"
-        overlay = "/Users/egg/Documents/VSCodeProjects/GNSS-GUI/rover_software/install/setup.zsh"
+        # NEW (WSL/Linux)
+        conda_bin = "/home/mayukh_ghosh/ros_env/bin"   # your virtualenv
+        overlay   = "/home/mayukh_ghosh/Documents/mars_rover/GNSS-GUI/rover_software/install/setup.bash"
 
         script = textwrap.dedent(f"""
             set -eo pipefail
 
             # Use the ros-humble conda env binaries directly (no conda activate)
-            export PATH={shlex.quote(conda_bin)}:$PATH
+            #export PATH={shlex.quote(conda_bin)}:$PATH
 
             # Force middleware + domain (your Fix A)
-            export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-            export ROS_DOMAIN_ID=0
+            #export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+            #export ROS_DOMAIN_ID=0
 
             # Source overlay to populate AMENT_PREFIX_PATH, PYTHONPATH, etc.
             if [ ! -f {shlex.quote(overlay)} ]; then
@@ -68,7 +69,7 @@ class RoverStreamClient:
 
         try:
             result = subprocess.run(
-                ["/bin/zsh", "-lc", script],
+                ["/bin/bash", "-lc", script],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 timeout=timeout,

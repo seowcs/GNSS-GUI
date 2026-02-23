@@ -5,7 +5,7 @@ This file contains connection details, camera definitions, and network settings.
 """
 
 # Connection Settings
-ROVER_IP = "192.168.53.136"
+ROVER_IP = "192.168.0.9"
 
 
 # ==============================================================================
@@ -15,10 +15,10 @@ ROVER_IP = "192.168.53.136"
 
 ROVER_CAMERAS = {
     "LOCAL": {
-        "name": "Local",
+        "name": "Front",
         "id": "LOCAL",
         "transport": "local", 
-        "device_index": 1, # Explicitly MacBook Pro Camera
+        "device_index": 1, 
         "port": None,
         "default_res": "640x480",
         "default_fps": 30,
