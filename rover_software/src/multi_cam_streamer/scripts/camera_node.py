@@ -49,7 +49,7 @@ HAS_ROS = True
 CONFIG = {
     # IP address of the machine running the GUI (where to send UDP video).
     # CHANGE THIS to the actual IP of your laptop when running on the rover.
-    "CLIENT_IP": "192.168.0.9",
+    "CLIENT_IP": "192.168.1.1",
 
     # FFmpeg executable
     "FFMPEG_BIN": "ffmpeg",
@@ -97,7 +97,7 @@ CONFIG = {
         },
         "Insta360": {
             "enabled": False,
-            "device": "-1", # Mock
+            "device": "/dev/video6", # Mock
             "port": 8554,
             "resolution": "1920x1080",
             "framerate": 30,

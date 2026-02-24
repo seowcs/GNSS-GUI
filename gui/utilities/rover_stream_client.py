@@ -39,30 +39,33 @@ class RoverStreamClient:
         import os, shlex, subprocess, textwrap
 
         # NEW (WSL/Linux)
-        conda_bin = "/home/mayukh_ghosh/ros_env/bin"   # your virtualenv
-        overlay   = "/home/mayukh_ghosh/Documents/mars_rover/GNSS-GUI/rover_software/install/setup.bash"
+    def _exec_command(self, cmd: str, timeout: float = 15.0) -> str:
+        underlay = "/opt/ros/jazzy/setup.bash" # Use jazzy/humble depending on your ROS2
+        overlay = os.path.expanduser(
+            "~/Desktop/GNSS-Comms/rover_software/install/setup.bash" # Change the path based on the system
+        )
 
         script = textwrap.dedent(f"""
             set -eo pipefail
 
-            # Use the ros-humble conda env binaries directly (no conda activate)
-            #export PATH={shlex.quote(conda_bin)}:$PATH
-
-            # Force middleware + domain (your Fix A)
-            #export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-            #export ROS_DOMAIN_ID=0
-
-            # Source overlay to populate AMENT_PREFIX_PATH, PYTHONPATH, etc.
-            if [ ! -f {shlex.quote(overlay)} ]; then
-            echo "ERROR: overlay not found: {overlay}" 1>&2
-            exit 2
+            # Source ROS2 underlay
+            if [ ! -f "{underlay}" ]; then
+                echo "ERROR: ROS2 underlay not found: {underlay}" 1>&2
+                exit 2
             fi
-            source {shlex.quote(overlay)}
+            source "{underlay}"
 
-            # Hard sanity checks (now should succeed)
-            command -v ros2
+            # Source workspace overlay
+            if [ ! -f "{overlay}" ]; then
+                echo "ERROR: Overlay not found: {overlay}" 1>&2
+                echo "Did you run: colcon build inside rover_software?" 1>&2
+                exit 2
+            fi
+            source "{overlay}"
+
+            # Sanity checks
+            command -v ros2 >/dev/null
             test -n "${{AMENT_PREFIX_PATH:-}}"
-            ros2 interface show multi_cam_streamer/srv/StartCameraStream >/dev/null
 
             {cmd}
         """).strip()

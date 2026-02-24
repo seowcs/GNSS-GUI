@@ -5,7 +5,7 @@ This file contains connection details, camera definitions, and network settings.
 """
 
 # Connection Settings
-ROVER_IP = "192.168.0.9"
+ROVER_IP = "192.168.1.50"
 
 
 # ==============================================================================
@@ -73,10 +73,12 @@ ROVER_CAMERAS = {
         "id": "Insta360",
         "transport": "disabled", # Placeholder
         "topic": "/rover/insta360",
+        "host": ROVER_IP,
+        "device": "6",  # From camera_node.py
         "port": 8554,
         "default_res": "1920x1080",
         "default_fps": 30,
-        "enabled": False
+        "enabled": True
     }
 }
 
